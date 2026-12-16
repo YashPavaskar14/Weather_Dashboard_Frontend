@@ -121,7 +121,11 @@ export function useWeather() {
     refetch: refetchWeather,
   } = useQuery({
     queryKey: ['weather', currentCity],
-    queryFn: () => weatherApi.getWeather(currentCity!),
+    queryFn: async () => {
+      const result = await weatherApi.getWeather(currentCity!);
+      void queryClient.invalidateQueries({ queryKey: ['recentSearches'] });
+      return result;
+    },
     enabled: !!currentCity,
     retry: 1,
     staleTime: 5 * 60 * 1000,

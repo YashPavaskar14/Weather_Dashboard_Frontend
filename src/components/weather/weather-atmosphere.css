@@ -1,0 +1,211 @@
+.weather-cloud {
+  position: absolute;
+  --tile: clamp(480px, 78vw, 1050px);
+  inset: -8% 0 -8% calc(-1 * var(--tile));
+  background: url('../../assets/cloud-field.webp') repeat-x 36% 28% / var(--tile) 100%;
+  opacity: var(--coverage);
+  animation: sky-drift calc(var(--drift) * 2.8) linear infinite;
+}
+
+.weather-cloud-near {
+  --tile: clamp(620px, 95vw, 1400px);
+  opacity: calc(var(--coverage) * 0.63);
+  background-size: var(--tile) 118%;
+  background-position: 80% 65%;
+  animation-duration: calc(var(--drift) * 1.9);
+  animation-delay: -11s;
+}
+
+.weather-cloud-mist {
+  --tile: clamp(720px, 110vw, 1550px);
+  opacity: 0.42;
+  background-size: var(--tile) 55%;
+  background-position: 15% 100%;
+  background-repeat: repeat-x;
+  mask-image: linear-gradient(transparent 36%, black 72%, rgb(0 0 0 / 70%) 100%);
+  animation-duration: calc(var(--drift) * 1.35);
+  animation-delay: -23s;
+}
+
+.weather-sky[data-condition='clear'] .weather-cloud {
+  background-size: var(--tile) 48%;
+  background-repeat: repeat;
+  mask-image: linear-gradient(transparent, black 26%, transparent 66%);
+}
+
+.weather-sky[data-condition='mist'] .weather-cloud {
+  background-size: var(--tile) 74%;
+  background-position-y: 88%;
+  background-repeat: repeat;
+  filter: blur(2px) saturate(0.75);
+  mask-image: linear-gradient(transparent 12%, black 56%, rgb(0 0 0 / 82%) 100%);
+}
+
+.weather-sky[data-condition='mist'] .weather-cloud-near {
+  background-size: var(--tile) 46%;
+  background-position-y: 78%;
+  opacity: 0.56;
+  filter: blur(3px) saturate(0.72);
+  mask-image: linear-gradient(transparent 22%, black 58%, transparent 98%);
+}
+
+.weather-sky[data-condition='snow'] .weather-cloud {
+  filter: saturate(0.65) brightness(1.06);
+  mask-image: linear-gradient(black 20%, rgb(0 0 0 / 75%) 68%, transparent 98%);
+}
+
+.weather-sky[data-condition='snow'] .weather-cloud-near {
+  opacity: calc(var(--coverage) * 0.52);
+  filter: blur(1px) saturate(0.6) brightness(1.08);
+}
+
+.weather-sky[data-night='true'] .weather-cloud {
+  opacity: calc(var(--coverage) * 0.36);
+}
+
+.weather-sky[data-night='true'][data-condition='mist'] .weather-cloud-mist {
+  opacity: 0.24;
+}
+
+.weather-stars, .weather-light, .weather-lightning {
+  position: absolute;
+  inset: 0;
+}
+
+.weather-stars {
+  background: url('../../assets/night-stars.png') repeat;
+  mask-image: linear-gradient(black 18%, transparent 88%);
+  animation: starlight 6s ease-in-out infinite alternate;
+}
+
+.weather-light {
+  background: radial-gradient(circle at var(--sun-x) var(--sun-y),
+    #fffdf1 0 0.7vmin, #fff4cc 0.86vmin, rgb(255 231 183 / 58%) 1.2vmin,
+    rgb(255 224 170 / 23%) 4vmin, transparent 24vmin);
+}
+
+.weather-sky[data-hot='true'] .weather-light {
+  background-color: rgb(244 196 135 / 9%);
+}
+
+.weather-sky[data-night='true'] .weather-light {
+  background: radial-gradient(circle at var(--sun-x) var(--sun-y),
+    #e3e8ec 0 0.65vmin, #adb7c3 0.78vmin, rgb(207 222 238 / 19%) 0.94vmin, transparent 9vmin);
+}
+
+.weather-lightning {
+  background: radial-gradient(ellipse at var(--strike-x) 15%, rgb(218 229 255 / 48%), transparent 54%);
+  opacity: 0;
+  animation: sheet-lightning 1050ms ease-out;
+}
+
+.weather-mist-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(148 163 184 / 4%) 0%,
+    rgb(186 202 216 / 14%) 48%,
+    rgb(203 213 225 / 24%) 100%
+  );
+}
+
+.weather-sky[data-night='true'] .weather-mist-haze {
+  background: linear-gradient(
+    180deg,
+    rgb(15 23 42 / 10%) 0%,
+    rgb(51 65 85 / 18%) 55%,
+    rgb(71 85 105 / 24%) 100%
+  );
+}
+
+.weather-sky[data-time='dawn'] .weather-mist-haze,
+.weather-sky[data-time='dusk'] .weather-mist-haze {
+  background: linear-gradient(
+    180deg,
+    rgb(120 90 110 / 6%) 0%,
+    rgb(200 160 140 / 16%) 55%,
+    rgb(218 175 142 / 22%) 100%
+  );
+}
+
+.weather-winter-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgb(186 210 232 / 10%) 78%,
+    rgb(214 232 248 / 20%) 100%
+  );
+  box-shadow: inset 0 0 110px rgb(207 232 252 / 14%);
+}
+
+.weather-sky[data-night='true'] .weather-winter-haze {
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgb(30 58 95 / 14%) 80%,
+    rgb(71 108 148 / 20%) 100%
+  );
+  box-shadow: inset 0 0 110px rgb(148 197 240 / 10%);
+}
+
+@keyframes sky-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--tile), 0, 0); }
+}
+
+@keyframes starlight {
+  from { opacity: 0.55; }
+  to { opacity: 0.83; }
+}
+
+@keyframes sheet-lightning {
+  0%, 100% { opacity: 0; }
+  9% { opacity: 0.95; }
+  32% { opacity: 0.62; }
+  64% { opacity: 0.14; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-cloud, .weather-stars, .weather-lightning { animation: none; }
+}
+
+.weather-sky[data-time='dusk'] .weather-cloud-far,
+.weather-sky[data-time='dawn'] .weather-cloud-far {
+  filter: sepia(.27) saturate(1.18);
+}
+
+.weather-sky[data-condition='cloudy'] .weather-cloud-near {
+  mask-image: linear-gradient(black 15%, transparent 90%);
+}
+
+.weather-sky[data-hot='true'][data-condition='clear'][data-night='false'] .weather-cloud-near {
+  mask-image: linear-gradient(transparent 50%, black 75%, transparent 94%);
+  background-size: var(--tile) 12%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-lightning { opacity: .44; background: none; }
+}
+
+.weather-sky[data-enhanced='true'] .weather-lightning path:first-child { stroke: #ffbd36; }
+.weather-sky[data-enhanced='true'] .weather-lightning path:last-child { stroke: #fff09a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .weather-sky[data-enhanced='true'] .weather-lightning {
+    background:
+      radial-gradient(ellipse at var(--strike-x) 14%, rgb(255 225 138 / 68%), transparent 49%),
+      radial-gradient(ellipse at var(--strike-x) 54%, transparent 23%, rgb(15 13 28 / 22%) 61%, transparent 90%);
+    animation: golden-strike 1.15s ease-out;
+  }
+}
+
+@keyframes golden-strike {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  25% { opacity: .62; }
+  65% { opacity: .17; }
+  100% { opacity: 0; }
+}

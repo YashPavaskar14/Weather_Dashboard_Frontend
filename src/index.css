@@ -119,8 +119,8 @@
 
 @layer components {
   .glass-card {
-    @apply bg-card/60 backdrop-blur-xl border border-white/10 shadow-lg;
-    background: var(--gradient-card);
+    @apply backdrop-blur-xl border border-white/15 shadow-lg;
+    background: linear-gradient(135deg, hsla(220, 24%, 15%, 0.78) 0%, hsla(220, 24%, 11%, 0.85) 100%);
   }
 
   .weather-glow {

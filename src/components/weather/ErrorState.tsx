@@ -8,7 +8,7 @@ interface ErrorStateProps {
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="glass-card rounded-3xl p-12 text-center animate-scale-in">
+    <div className="glass-card rounded-3xl p-12 text-center">
       <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-destructive/20 mb-6">
         <AlertCircle className="h-8 w-8 text-destructive" />
       </div>
